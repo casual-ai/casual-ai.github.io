@@ -533,6 +533,10 @@ a {
   bottom: 0;
   width: auto;
   height: clamp(150px, 24vw, 290px);
+  /* The column below leaves 0.8 of the height beside it; a wide mascot shrinks to fit. */
+  max-width: calc(clamp(150px, 24vw, 290px) * 0.8);
+  object-fit: contain;
+  object-position: right bottom;
   pointer-events: none;
   filter: drop-shadow(0 16px 24px rgb(0 0 0 / 25%));
 }
@@ -809,6 +813,8 @@ a {
 
 .tile {
   position: relative;
+  /* Decorations size to the tile itself (cqw), whatever width the grid gives it. */
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -922,6 +928,10 @@ a {
   right: 14px;
   width: auto;
   height: 128px;
+  /* Never wider than the room right of the icon; a wide mascot shrinks instead. */
+  max-width: calc(100cqw - 64px);
+  object-fit: contain;
+  object-position: right top;
   pointer-events: none;
   filter: drop-shadow(0 10px 14px rgb(0 0 0 / 22%));
   transition: transform 0.3s var(--ease);
@@ -932,10 +942,25 @@ a {
   bottom: 0;
   right: 22px;
   height: 118%;
+  /* What the copy's 56% leaves, less a gap. */
+  max-width: calc(44cqw - 12px);
+  object-position: right bottom;
 }
 
 .tile-wide:has(.tile-mascot, .tile-art) .tile-copy {
   max-width: 56%;
+}
+
+.tile:not(.tile-wide):has(.tile-mascot) .tile-icon {
+  margin-bottom: 8px;
+}
+
+/* Too narrow for the badge beside the icon: it drops under it. */
+@container (max-width: 260px) {
+  .tile-badge {
+    position: static;
+    align-self: flex-start;
+  }
 }
 
 .tile:hover .tile-mascot {
@@ -987,8 +1012,10 @@ a {
   transform: rotate(3deg) translateY(-8px);
 }
 
+/* Whatever the phone leaves: it sits 6% from the right edge, is 40% wide up to
+   230px, and its tilt and a gap take about 24px more (padding is 32px). */
 .tile-xl .tile-copy {
-  max-width: 54%;
+  max-width: calc(94% + 4px - min(40% + 26px, 230px));
 }
 
 /* ---------- screenshots ---------- */
@@ -1292,9 +1319,18 @@ a {
     right: 10px;
   }
 
-  .tile-wide:has(.tile-mascot, .tile-art) .tile-copy,
-  .tile-xl .tile-copy {
+  .tile-wide:has(.tile-mascot, .tile-art) .tile-copy {
     max-width: 58%;
+  }
+
+  /* The tilted phone takes more room than its width, so the words keep clear. */
+  .tile-xl .tile-copy {
+    max-width: 50%;
+  }
+
+  .tile-phone {
+    right: 4%;
+    width: 36%;
   }
 
   .tile-xl {
@@ -1311,11 +1347,6 @@ a {
     width: 92px;
   }
 
-  /* A two-column tile has no room for the badge beside the icon. */
-  .tile-badge {
-    position: static;
-    align-self: flex-start;
-  }
 
   .hero:not(.home-hero) {
     margin-top: calc(var(--bar) + 10px);
