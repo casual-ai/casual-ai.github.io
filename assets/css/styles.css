@@ -6,16 +6,23 @@
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui,
     "PingFang SC", "PingFang TC", "Hiragino Sans", "Noto Sans KR", sans-serif;
   --font-serif: var(--font-sans);
+  /* Rounded system faces, so headings match the soft 3D mascots without a
+     web font request: SF Pro Rounded on Apple devices, Hiragino Maru Gothic
+     for Japanese. */
+  --font-display: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold",
+    var(--font-sans);
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   --bg: #ffffff;
   --surface: #ffffff;
-  --surface-soft: #f6f8fa;
-  --text: #1f2328;
-  --text-muted: #656d76;
-  --line: #d1d9e0;
-  --line-strong: #d1d9e0;
-  --line-soft: #e4e8ec;
+  --surface-soft: #f4f6fb;
+  --text: #14161c;
+  --text-muted: #5c6270;
+  --line: #d6dbe5;
+  --line-strong: #d6dbe5;
+  --line-soft: #e6e9f0;
+  --brand: #1d5cff;
+  --brand-ink: #ffffff;
 
   /* The chrome is colourless. A page that belongs to one app sets --accent to
      that app's colour below; everywhere else it is simply the text colour. */
@@ -28,10 +35,11 @@
   --shadow-lg: 0 32px 80px rgb(27 31 36 / 16%), 0 6px 18px rgb(27 31 36 / 7%);
   --shadow: var(--shadow-sm);
 
-  --radius: 10px;
-  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-sm: 10px;
   --radius-md: var(--radius);
-  --radius-lg: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
 
   --page: 1140px;
   --gutter: clamp(16px, 4vw, 34px);
@@ -41,14 +49,16 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0d1117;
-  --surface: #151b23;
-  --surface-soft: #0b0f14;
-  --text: #e6edf3;
-  --text-muted: #9198a1;
-  --line: #3d444d;
-  --line-strong: #3d444d;
-  --line-soft: #262c34;
+  /* Night: a deep indigo ground with an aurora behind everything (body::before). */
+  --bg: #080b1c;
+  --surface: rgb(255 255 255 / 5%);
+  --surface-soft: rgb(255 255 255 / 3%);
+  --text: #eef0fa;
+  --text-muted: #a4aac4;
+  --line: rgb(255 255 255 / 14%);
+  --line-strong: rgb(255 255 255 / 14%);
+  --line-soft: rgb(255 255 255 / 8%);
+  --brand: #4d7dff;
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
   --shadow-md: 0 8px 24px rgb(0 0 0 / 50%), 0 2px 6px rgb(0 0 0 / 30%);
@@ -81,6 +91,21 @@
 :root[data-theme="dark"][data-page$="tubtime"] { --accent: #73d3de; }
 :root[data-theme="dark"][data-page$="vocabularybook"] { --accent: #79a8ff; }
 
+/* ---------- per-app tile colours ---------- */
+
+/* Each app's own colour field, from its icon: the home page tile and the app
+   page's hero panel. --tile-a is the deeper end, where the words sit. */
+.tile-acidic-slime, :root[data-page="app"] { --tile-a: #0e1a10; --tile-b: #24452a; --tile-ink: #ffffff; --tile-mark: #a5e83f; }
+.tile-arithzo, :root[data-page$="arithzo"] { --tile-a: #c2410c; --tile-b: #fb8a2c; --tile-ink: #ffffff; --tile-mark: #ffe08a; }
+.tile-chinese-vocabulary-book, :root[data-page$="chinese-vocabulary-book"] { --tile-a: #2f3cc2; --tile-b: #5b6cf5; --tile-ink: #ffffff; --tile-mark: #ffd35c; }
+.tile-doubleslab, :root[data-page$="doubleslab"] { --tile-a: #141d27; --tile-b: #2f4252; --tile-ink: #ffffff; --tile-mark: #ffa63d; }
+.tile-jlptbook, :root[data-page$="jlptbook"] { --tile-a: #c1161a; --tile-b: #f2483d; --tile-ink: #ffffff; --tile-mark: #ffe08a; }
+.tile-offgrid-gallery, :root[data-page$="offgrid-gallery"] { --tile-a: #1462d0; --tile-b: #46a6ff; --tile-ink: #ffffff; --tile-mark: #c9e9ff; }
+.tile-pokepani, :root[data-page$="pokepani"] { --tile-a: #ffc12e; --tile-b: #ff9d1c; --tile-ink: #2a1700; --tile-mark: #c9221f; }
+.tile-pulsebook, :root[data-page$="pulsebook"] { --tile-a: #0d725a; --tile-b: #22ad88; --tile-ink: #ffffff; --tile-mark: #c8f5e6; }
+.tile-tubtime, :root[data-page$="tubtime"] { --tile-a: #0b7684; --tile-b: #27b8c6; --tile-ink: #ffffff; --tile-mark: #ffe35c; }
+.tile-vocabularybook, :root[data-page$="vocabularybook"] { --tile-a: #0a47b6; --tile-b: #2f7dff; --tile-ink: #ffffff; --tile-mark: #ffd35c; }
+
 /* ---------- base ---------- */
 
 * {
@@ -93,6 +118,24 @@ html {
   scroll-padding-top: calc(var(--bar) + 26px);
   -webkit-text-size-adjust: 100%;
   background: var(--bg);
+}
+
+/* The aurora sits behind the body, so the body lets the root's ground show. */
+:root[data-theme="dark"] body {
+  background: transparent;
+}
+
+:root[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 12% 8%, rgb(45 92 255 / 30%), transparent 70%),
+    radial-gradient(50% 40% at 88% 14%, rgb(20 194 181 / 20%), transparent 70%),
+    radial-gradient(55% 45% at 70% 92%, rgb(255 79 154 / 13%), transparent 70%),
+    radial-gradient(45% 40% at 8% 85%, rgb(255 166 61 / 10%), transparent 70%);
 }
 
 body {
@@ -109,7 +152,8 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-weight: 650;
+  font-family: var(--font-display);
+  font-weight: 750;
   line-height: 1.15;
   letter-spacing: -0.021em;
 }
@@ -118,6 +162,12 @@ h3 {
    the middle of a word. */
 :lang(ja) :is(h1, h2, h3) {
   word-break: auto-phrase;
+}
+
+/* Hiragino Maru Gothic is a Japanese face: Chinese headings keep PingFang's
+   Chinese glyph forms. */
+:lang(zh) {
+  --font-display: ui-rounded, "SF Pro Rounded", var(--font-sans);
 }
 
 p {
@@ -245,8 +295,9 @@ a {
   gap: 9px;
   /* The name gives way before the controls do. */
   min-width: 0;
-  font-size: 16px;
-  font-weight: 650;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
   letter-spacing: -0.02em;
 }
 
@@ -295,10 +346,10 @@ a {
   display: flex;
   align-items: center;
   gap: 2px;
-  height: 32px;
-  padding: 2px;
+  height: 34px;
+  padding: 3px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   background: var(--surface);
   overflow-x: auto;
   scrollbar-width: none;
@@ -314,10 +365,10 @@ a {
   height: 26px;
   padding: 0 7px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 999px;
   background: none;
   color: var(--text-muted);
-  font: 600 12px/1 var(--font-sans);
+  font: 650 12px/1 var(--font-sans);
   letter-spacing: 0.02em;
   cursor: pointer;
   transition: color 0.15s, background 0.15s;
@@ -328,19 +379,19 @@ a {
 }
 
 .lang-btn.is-active {
-  background: var(--text);
-  color: var(--bg);
+  background: var(--brand);
+  color: var(--brand-ink);
 }
 
 .icon-btn {
   display: grid;
   place-items: center;
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  border-radius: 50%;
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
@@ -381,21 +432,33 @@ a {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  height: 44px;
-  padding: 0 22px;
+  height: 50px;
+  padding: 0 26px;
   border: 1px solid transparent;
-  border-radius: var(--radius);
-  background: var(--text);
-  color: var(--bg);
-  font-size: 15px;
-  font-weight: 550;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 750;
   white-space: nowrap;
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--brand) 70%, transparent);
   transition: background 0.15s, border-color 0.15s, transform 0.12s;
 }
 
 .cta-button:hover {
   transform: translateY(-1px);
-  background: color-mix(in srgb, var(--text) 86%, var(--bg));
+  background: color-mix(in srgb, var(--brand) 88%, #000);
+}
+
+.cta-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ---------- hero ---------- */
@@ -408,24 +471,75 @@ a {
   text-align: center;
 }
 
-/* One soft wash in the page's accent, behind the headline. Not animated: it
-   sits behind type that has to stay readable. */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: -80px -30% 35%;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(
-    44% 48% at 50% 18%,
-    color-mix(in srgb, var(--accent) 14%, transparent),
-    transparent 72%
-  );
-  filter: blur(14px);
+/* An app's hero is its home page tile made large: a rounded panel in the
+   app's own colours, inside the page column, with its mascot standing on the
+   panel's floor. */
+.hero:not(.home-hero) {
+  width: calc(min(var(--page), 100%) - 2 * var(--gutter));
+  margin-top: calc(var(--bar) + 18px);
+  padding: clamp(48px, 7vw, 80px) clamp(20px, 4vw, 48px);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, #fff 10%, transparent), transparent 60%),
+    linear-gradient(150deg, var(--tile-a, var(--text)), var(--tile-b, var(--text)));
+  color: var(--tile-ink, var(--bg));
 }
 
-:root[data-theme="dark"] .hero::before {
-  opacity: 0.6;
+:root[data-theme="dark"] .hero:not(.home-hero) {
+  box-shadow: 0 30px 80px -30px var(--tile-b, transparent);
+}
+
+.hero:not(.home-hero) .hero-subtitle,
+.hero:not(.home-hero) .eyebrow,
+.hero:not(.home-hero) .legal-note,
+.hero:not(.home-hero) .hero-release-note {
+  color: color-mix(in srgb, var(--tile-ink, var(--bg)) 86%, transparent);
+}
+
+.hero:not(.home-hero) .eyebrow {
+  border-color: color-mix(in srgb, var(--tile-ink, var(--bg)) 30%, transparent);
+  background: color-mix(in srgb, var(--tile-ink, var(--bg)) 10%, transparent);
+}
+
+.hero:not(.home-hero) .eyebrow::before {
+  background: var(--tile-mark, var(--accent));
+  box-shadow: none;
+}
+
+.hero:not(.home-hero) .coming-soon-label {
+  border-color: color-mix(in srgb, var(--tile-ink, var(--bg)) 40%, transparent);
+  background: color-mix(in srgb, var(--tile-ink, var(--bg)) 12%, transparent);
+  color: var(--tile-ink, var(--bg));
+}
+
+.hero:not(.home-hero) .hero-logo {
+  border: 3px solid color-mix(in srgb, #fff 85%, transparent);
+  box-shadow: 0 18px 40px -14px rgb(0 0 0 / 45%);
+}
+
+.hero:not(.home-hero) .cta-button {
+  background: var(--tile-ink, var(--bg));
+  color: var(--tile-a, var(--text));
+  box-shadow: none;
+}
+
+.hero:not(.home-hero) .cta-button:hover {
+  background: color-mix(in srgb, var(--tile-ink, var(--bg)) 88%, transparent);
+}
+
+.hero-mascot {
+  position: absolute;
+  right: clamp(12px, 4vw, 56px);
+  bottom: 0;
+  width: auto;
+  height: clamp(150px, 24vw, 290px);
+  pointer-events: none;
+  filter: drop-shadow(0 16px 24px rgb(0 0 0 / 25%));
+}
+
+/* With a mascot beside it, the centred column narrows so the two never meet. */
+.hero:has(.hero-mascot) .hero-inner {
+  max-width: min(560px, 100% - 2 * clamp(150px, 24vw, 290px) * 0.8);
 }
 
 .hero-inner {
@@ -473,8 +587,8 @@ a {
 .hero h1 {
   margin-top: 24px;
   font-size: clamp(38px, 6.6vw, 68px);
-  font-weight: 680;
-  letter-spacing: -0.035em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -547,6 +661,16 @@ a {
   margin-top: 22px;
 }
 
+.home-hero h1 {
+  font-size: clamp(42px, 6.4vw, 76px);
+  line-height: 1.02;
+}
+
+/* Break the Japanese headline only at its comma, so ちょっと stays whole. */
+.home-hero h1:lang(ja) {
+  word-break: keep-all;
+}
+
 .home-hero .lede {
   text-wrap: pretty;
 }
@@ -559,6 +683,7 @@ a {
   display: block;
   width: 100%;
   height: auto;
+  filter: drop-shadow(0 24px 36px rgb(20 30 80 / 18%));
 }
 
 /* ---------- bands ---------- */
@@ -579,6 +704,10 @@ a {
   border-block: 1px solid var(--line-soft);
 }
 
+:root:not([data-theme="dark"]) .band-alt {
+  background: color-mix(in srgb, var(--tile-b, #6b8cff) 7%, var(--bg));
+}
+
 .kicker {
   color: var(--accent);
   font-size: 13px;
@@ -590,7 +719,8 @@ a {
 .section-title {
   max-width: 680px;
   margin-top: 12px;
-  font-size: clamp(27px, 4.2vw, 40px);
+  font-size: clamp(28px, 4.2vw, 42px);
+  font-weight: 800;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
@@ -624,25 +754,37 @@ a {
   }
 }
 
-.feature-card,
-.home-app-link {
-  padding: 24px;
+.feature-card {
+  padding: 26px;
   border: 1px solid var(--line-soft);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
-.feature-card:hover,
-.home-app-link:hover {
+.feature-card:hover {
   border-color: var(--line);
   box-shadow: var(--shadow-md);
   transform: translateY(-2px);
 }
 
+/* On a light page each card takes a tint of the app's colour; at night the
+   cards are glass over the aurora. */
+:root:not([data-theme="dark"]) .feature-card {
+  border-color: color-mix(in srgb, var(--tile-b, var(--line-soft)) 22%, transparent);
+  background: color-mix(in srgb, var(--tile-b, var(--surface-soft)) 6%, var(--bg));
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .feature-card {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
 .feature-card h3 {
-  font-size: 16.5px;
+  font-size: 18px;
+  font-weight: 800;
 }
 
 .feature-card p {
@@ -651,62 +793,202 @@ a {
   font-size: 14.5px;
 }
 
-/* ---------- home: the list of apps ---------- */
+/* ---------- home: the bento of apps ---------- */
 
-.home-gallery {
+/* One tile per app in its own colours. Tile size follows sales: the best
+   seller is 2 x 2, the next three are two columns wide, the rest single. Four
+   columns on a laptop, two on a tablet or phone; every size divides both. */
+.bento {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 18px;
-  margin-top: 44px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(214px, auto);
+  grid-auto-flow: dense;
+  gap: 24px 20px;
+  margin-top: 64px;
 }
 
-.home-app-link {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 16px;
-  padding: 20px;
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 22px;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 12%), transparent 60%),
+    linear-gradient(150deg, var(--tile-a), var(--tile-b));
+  color: var(--tile-ink);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 18%) inset, 0 14px 30px -18px var(--tile-a);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
-.home-app-icon {
+:root[data-theme="dark"] .tile {
+  box-shadow: 0 1px 0 rgb(255 255 255 / 18%) inset, 0 24px 60px -26px var(--tile-b);
+}
+
+.tile:hover {
+  transform: translateY(-4px);
+}
+
+.tile-xl {
+  grid-column: span 2;
+  grid-row: span 2;
+  padding: 32px;
+  overflow: hidden;
+}
+
+.tile-wide {
+  grid-column: span 2;
+}
+
+.tile-icon {
   display: block;
+  flex: none;
   width: 60px;
   height: 60px;
-  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  border: 2px solid rgb(255 255 255 / 85%);
   border-radius: 22.5%;
+  box-shadow: 0 8px 18px -8px rgb(0 0 0 / 45%);
 }
 
-.home-app-copy {
+.tile-xl .tile-icon {
+  width: 84px;
+  height: 84px;
+}
+
+.tile-copy {
   display: grid;
-  gap: 3px;
-  min-width: 0;
+  gap: 6px;
+  margin-top: auto;
 }
 
-.home-app-copy strong {
-  font-size: 16.5px;
-  font-weight: 650;
+.tile-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
   letter-spacing: -0.02em;
-  line-height: 1.25;
 }
 
-.home-app-copy span {
-  color: var(--text-muted);
-  font-size: 14px;
-  line-height: 1.45;
+.tile-xl .tile-name {
+  font-size: clamp(30px, 3.6vw, 40px);
 }
 
-.home-app-arrow {
-  color: var(--text-muted);
+.tile-sub {
+  color: color-mix(in srgb, var(--tile-ink) 86%, transparent);
   font-size: 15px;
-  opacity: 0;
-  transform: translate(-4px, 4px);
-  transition: opacity 0.2s, transform 0.2s;
+  font-weight: 550;
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 
-.home-app-link:hover .home-app-arrow,
-.home-app-link:focus-visible .home-app-arrow {
-  opacity: 1;
-  transform: none;
+.tile-xl .tile-sub {
+  max-width: 24ch;
+  font-size: 17px;
+}
+
+.tile-go {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--tile-ink);
+  color: var(--tile-a);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.tile-badge {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--tile-ink);
+  color: var(--tile-a);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* The mascot climbs out over the tile's top edge. */
+.tile-mascot {
+  position: absolute;
+  top: -30px;
+  right: 14px;
+  width: auto;
+  height: 128px;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 22%));
+  transition: transform 0.3s var(--ease);
+}
+
+.tile-wide .tile-mascot {
+  top: auto;
+  bottom: 0;
+  right: 22px;
+  height: 118%;
+}
+
+.tile-wide:has(.tile-mascot, .tile-art) .tile-copy {
+  max-width: 56%;
+}
+
+.tile:hover .tile-mascot {
+  transform: translateY(-8px) rotate(-3deg);
+}
+
+/* A tile with no mascot shows its icon, big and tilted, as its picture. */
+.tile-art {
+  position: absolute;
+  right: 26px;
+  bottom: 50%;
+  width: clamp(110px, 12vw, 150px);
+  height: auto;
+  aspect-ratio: 1;
+  border: 3px solid rgb(255 255 255 / 90%);
+  border-radius: 22.5%;
+  box-shadow: 0 20px 36px -14px rgb(0 0 0 / 50%);
+  transform: translateY(50%) rotate(8deg);
+  transition: transform 0.3s var(--ease);
+}
+
+.tile:hover .tile-art {
+  transform: translateY(50%) rotate(3deg) scale(1.04);
+}
+
+/* The best seller shows its app running, in a phone that runs off the tile. */
+.tile-phone {
+  position: absolute;
+  right: 6%;
+  bottom: -18%;
+  width: 40%;
+  max-width: 230px;
+  border: 7px solid #0b0d12;
+  border-radius: 34px;
+  background: #0b0d12;
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 55%);
+  transform: rotate(6deg);
+  transition: transform 0.3s var(--ease);
+}
+
+.tile-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 27px;
+}
+
+.tile:hover .tile-phone {
+  transform: rotate(3deg) translateY(-8px);
+}
+
+.tile-xl .tile-copy {
+  max-width: 54%;
 }
 
 /* ---------- screenshots ---------- */
@@ -877,11 +1159,12 @@ a {
   transform: none;
 }
 
-.js .home-gallery .reveal:nth-child(3n + 2) { transition-delay: 60ms, 60ms, 0s, 0s; }
-.js .home-gallery .reveal:nth-child(3n) { transition-delay: 120ms, 120ms, 0s, 0s; }
+.js .bento .reveal:nth-child(4n + 2) { transition-delay: 60ms, 60ms, 0s, 0s; }
+.js .bento .reveal:nth-child(4n + 3) { transition-delay: 120ms, 120ms, 0s, 0s; }
+.js .bento .reveal:nth-child(4n) { transition-delay: 180ms, 180ms, 0s, 0s; }
 
-.js .home-app-link.reveal.is-visible:hover {
-  transform: translateY(-2px);
+.js .tile.reveal.is-visible:hover {
+  transform: translateY(-4px);
 }
 
 /* ---------- narrow ---------- */
@@ -910,6 +1193,25 @@ a {
 
   .home-hero-art {
     max-width: 460px;
+  }
+
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Below this the mascot stands under the words instead of beside them. */
+@media (max-width: 720px) {
+  .hero-mascot {
+    position: relative;
+    right: auto;
+    display: block;
+    height: 150px;
+    margin: 26px auto calc(-1 * clamp(48px, 7vw, 80px));
+  }
+
+  .hero:has(.hero-mascot) .hero-inner {
+    max-width: 760px;
   }
 }
 
@@ -956,20 +1258,91 @@ a {
   .shot-stack {
     gap: 48px;
   }
+
+  .bento {
+    gap: 34px 14px;
+  }
+
+  .tile {
+    padding: 18px;
+    border-radius: 24px;
+  }
+
+  .tile-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .tile-name {
+    font-size: 19px;
+  }
+
+  .tile-sub {
+    font-size: 14px;
+  }
+
+  .tile-mascot {
+    top: -26px;
+    right: 8px;
+    height: 96px;
+  }
+
+  .tile-wide .tile-mascot {
+    height: 104%;
+    right: 10px;
+  }
+
+  .tile-wide:has(.tile-mascot, .tile-art) .tile-copy,
+  .tile-xl .tile-copy {
+    max-width: 58%;
+  }
+
+  .tile-xl {
+    padding: 22px;
+  }
+
+  .tile-xl .tile-icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .tile-art {
+    right: 16px;
+    width: 92px;
+  }
+
+  /* A two-column tile has no room for the badge beside the icon. */
+  .tile-badge {
+    position: static;
+    align-self: flex-start;
+  }
+
+  .hero:not(.home-hero) {
+    margin-top: calc(var(--bar) + 10px);
+    border-radius: 24px;
+  }
 }
 
 @media (hover: none) {
   .feature-card:hover,
-  .home-app-link:hover,
-  .js .home-app-link.reveal.is-visible:hover,
+  .tile:hover,
+  .js .tile.reveal.is-visible:hover,
   .cta-button:hover,
   .app-store-link:hover {
     transform: none;
   }
 
-  .home-app-arrow {
-    opacity: 1;
+  .tile:hover .tile-mascot,
+  .tile:hover .tile-phone {
     transform: none;
+  }
+
+  .tile:hover .tile-phone {
+    transform: rotate(6deg);
+  }
+
+  .tile:hover .tile-art {
+    transform: translateY(50%) rotate(8deg);
   }
 }
 
