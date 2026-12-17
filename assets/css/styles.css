@@ -102,7 +102,7 @@
 .tile-jlptbook, :root[data-page$="jlptbook"] { --tile-a: #c1161a; --tile-b: #f2483d; --tile-ink: #ffffff; --tile-mark: #ffe08a; }
 .tile-offgrid-gallery, :root[data-page$="offgrid-gallery"] { --tile-a: #1462d0; --tile-b: #46a6ff; --tile-ink: #ffffff; --tile-mark: #c9e9ff; }
 .tile-pokepani, :root[data-page$="pokepani"] { --tile-a: #ffc12e; --tile-b: #ff9d1c; --tile-ink: #2a1700; --tile-mark: #c9221f; }
-.tile-pulsebook, :root[data-page$="pulsebook"] { --tile-a: #0d725a; --tile-b: #22ad88; --tile-ink: #ffffff; --tile-mark: #c8f5e6; }
+.tile-evenbeat, :root[data-page$="evenbeat"] { --tile-a: #0d725a; --tile-b: #22ad88; --tile-ink: #ffffff; --tile-mark: #c8f5e6; }
 .tile-tubtime, :root[data-page$="tubtime"] { --tile-a: #0b7684; --tile-b: #27b8c6; --tile-ink: #ffffff; --tile-mark: #ffe35c; }
 .tile-vocabularybook, :root[data-page$="vocabularybook"] { --tile-a: #0a47b6; --tile-b: #2f7dff; --tile-ink: #ffffff; --tile-mark: #ffd35c; }
 

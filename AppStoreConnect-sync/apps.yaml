@@ -147,11 +147,11 @@ apps:
     site_icon: assets/images/tubtime-icon.png
     site_icon_dark: assets/images/tubtime-icon-dark.png
 
-  pulsebook:
-    page: pulsebook.html
-    prefix: pulsebook
+  evenbeat:
+    page: evenbeat.html
+    prefix: evenbeat
     repo: ~/Projects/BloodPressure
-    config: AppStoreConnect/pulsebook/asc-config.yaml
+    config: AppStoreConnect/evenbeat/asc-config.yaml
     platform: IOS
     locales:
       en-US: en
@@ -159,4 +159,4 @@ apps:
       zh-Hans: zh-Hans
       zh-Hant: zh-Hant
     icon: BloodPressure/Assets.xcassets/AppIcon.appiconset/AppIcon.png
-    site_icon: assets/images/pulsebook-icon.png
+    site_icon: assets/images/evenbeat-icon.png
